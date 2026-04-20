@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────────────────── */
+@layer base {
+  html, body, #root {
+    background-color: #FAF9F6;
+  }
+
+  body {
+    color: #2C2C2C;
+    @apply font-sans antialiased;
+  }
+
+  input, select, textarea {
+    @apply outline-none;
+  }
+
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   COMPONENTS
+   NOTE: All custom colour tokens are raw hex values here —
+   never use @apply with custom colour/shadow tokens since
+   Tailwind JIT cannot resolve them at CSS compile time.
+───────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Primary Button — Metallic Gold ──────────────── */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg text-sm font-semibold
+           active:scale-[0.97]
+           transition-all duration-300
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #C9A84C;
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #B89640;
+    box-shadow: 0 4px 15px rgba(201, 168, 76, 0.30);
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled {
+    box-shadow: none;
+  }
+
+  /* ── Secondary Button ────────────────────────────── */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg text-sm font-medium border
+           active:scale-[0.97]
+           transition-all duration-300
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #FFFFFF;
+    color: #2C2C2C;
+    border-color: #D3D3D3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: #C9A84C;
+    color: #C9A84C;
+    box-shadow: 0 4px 12px rgba(201, 168, 76, 0.12);
+  }
+
+  /* ── Ghost Button ────────────────────────────────── */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg text-sm font-medium
+           transition-all duration-300;
+    color: #6B6B6B;
+  }
+  .btn-ghost:hover {
+    color: #C9A84C;
+    background-color: rgba(201, 168, 76, 0.06);
+  }
+
+  /* ── Card — white surface with luxury hover ──────── */
+  .card {
+    @apply rounded-xl p-6 border animate-fade-up;
+    background-color: #FFFFFF;
+    border-color: #D3D3D3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow   0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card:hover {
+    border-color: #C9A84C;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transform: translateY(-4px);
+  }
+
+  /* ── Flat Card (tables, no lift) ─────────────────── */
+  .card-flat {
+    @apply rounded-xl border;
+    background-color: #FFFFFF;
+    border-color: #D3D3D3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-flat:hover {
+    border-color: rgba(201, 168, 76, 0.40);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  }
+
+  /* ── Form Input ──────────────────────────────────── */
+  .form-input {
+    @apply w-full rounded-lg px-4 py-2.5 text-sm border;
+    background-color: #F5F5F3;
+    color: #2C2C2C;
+    border-color: #D3D3D3;
+    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow   0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .form-input::placeholder {
+    color: #9B9B9B;
+  }
+  .form-input:hover {
+    border-color: #BEBEBE;
+  }
+  .form-input:focus {
+    border-color: #C9A84C;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+  }
+
+  /* ── Form Label ──────────────────────────────────── */
+  .form-label {
+    @apply block text-[11px] font-semibold uppercase tracking-widest mb-2;
+    color: #6B6B6B;
+  }
+
+  /* ── Badge ───────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+  }
+
+  /* ── Table ───────────────────────────────────────── */
+  .vv-table {
+    @apply w-full text-sm;
+  }
+  .vv-table thead tr {
+    border-bottom: 1px solid #D3D3D3;
+  }
+  .vv-table th {
+    @apply px-5 py-3.5 text-left text-[10px] font-semibold uppercase tracking-widest;
+    color: #6B6B6B;
+  }
+  .vv-table tbody tr {
+    border-bottom: 1px solid #D3D3D3;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .vv-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .vv-table tbody tr:hover {
+    background-color: rgba(201, 168, 76, 0.04);
+  }
+  .vv-table td {
+    @apply px-5 py-4;
+  }
+
+  /* ── Page Header ─────────────────────────────────── */
+  .page-header {
+    @apply mb-8;
+  }
+  .page-title {
+    @apply text-xl font-semibold tracking-tight;
+    color: #2C2C2C;
+  }
+  .page-sub {
+    @apply text-sm mt-1;
+    color: #6B6B6B;
+  }
+
+  /* ── Stat Card — gold top accent line ────────────── */
+  .stat-card {
+    @apply relative overflow-hidden;
+  }
+  .stat-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[2px];
+    background: linear-gradient(90deg, transparent, #C9A84C 40%, #D4B86A 60%, transparent);
+  }
+
+  /* ── Divider ─────────────────────────────────────── */
+  .divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.25), transparent);
+  }
+
+  /* ── Shimmer skeleton — loading states ───────────── */
+  .shimmer {
+    @apply rounded-lg;
+    background: linear-gradient(
+      90deg,
+      #EFEFED 25%,
+      #FAF9F6 50%,
+      #EFEFED 75%
+    );
+    background-size: 200% auto;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* ── Toast — slides down, gold top border ────────── */
+  .toast {
+    @apply rounded-xl px-4 py-3.5 border relative overflow-hidden animate-slide-down;
+    background-color: #FFFFFF;
+    border-color: #D3D3D3;
+    border-top: 2px solid #C9A84C;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  /* ── Alert / error block ─────────────────────────── */
+  .alert-error {
+    @apply flex items-start gap-2.5 rounded-xl px-4 py-3 border animate-fade-up;
+    background-color: rgba(201, 168, 76, 0.04);
+    border-color: #D3D3D3;
+    border-left: 3px solid rgba(180, 50, 50, 0.4);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #D3D3D3; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+/* ─────────────────────────────────────────────────────────
+   DATE PICKER
+───────────────────────────────────────────────────────── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.45;
+  filter: sepia(0.6) saturate(2) hue-rotate(8deg) brightness(0.9);
+  transition: opacity 0.2s ease;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}

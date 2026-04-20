@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    background-color: #F7F2E8;
+  }
+
+  body {
+    @apply text-vv-ink font-sans antialiased;
+  }
+
+  input, select, textarea {
+    @apply outline-none;
+  }
+
+  * {
+    @apply transition-colors duration-150;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg text-sm font-semibold
+           bg-gradient-to-r from-vv-gold to-vv-gold-dk text-[#F7F2E8]
+           shadow-gold
+           hover:from-vv-gold-lt hover:to-vv-gold
+           hover:shadow-[0_0_24px_rgba(201,168,76,0.25)]
+           active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg text-sm font-medium
+           bg-vv-raised text-vv-ink border border-vv-border
+           hover:border-vv-border-h hover:bg-[#E9E0D2]
+           active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg text-sm font-medium text-vv-muted
+           hover:text-vv-ink hover:bg-vv-raised
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-vv-surface border border-vv-border rounded-xl p-6
+           shadow-card
+           hover:border-vv-border-h hover:shadow-card-h
+           transition-all duration-200
+           animate-fade-up;
+  }
+
+  .card-flat {
+    @apply bg-vv-surface border border-vv-border rounded-xl
+           transition-all duration-200;
+  }
+
+  .form-input {
+    @apply w-full border border-vv-border rounded-lg px-4 py-2.5 text-sm
+           bg-vv-raised text-vv-ink placeholder-vv-dim
+           focus:border-vv-gold focus:ring-2 focus:ring-vv-gold/20
+           hover:border-vv-border-h
+           transition-all duration-200;
+  }
+
+  .form-label {
+    @apply block text-[11px] font-semibold text-vv-muted
+           uppercase tracking-widest mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-medium border;
+  }
+
+  .vv-table {
+    @apply w-full text-sm;
+  }
+
+  .vv-table thead tr {
+    @apply border-b border-vv-border;
+  }
+
+  .vv-table th {
+    @apply px-5 py-3 text-left text-[10px] font-semibold
+           text-vv-muted uppercase tracking-widest;
+  }
+
+  .vv-table tbody {
+    @apply divide-y divide-vv-border;
+  }
+
+  .vv-table tbody tr {
+    @apply hover:bg-vv-raised transition-colors duration-150;
+  }
+
+  .vv-table td {
+    @apply px-5 py-3.5;
+  }
+
+  .page-header {
+    @apply mb-8;
+  }
+
+  .page-title {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  .page-sub {
+    @apply text-sm text-vv-muted mt-1;
+  }
+
+  .stat-card {
+    @apply card relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[2px];
+    background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  }
+
+  .gold-line {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.28), transparent);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4C7B4;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C3B39E;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.9;
+}

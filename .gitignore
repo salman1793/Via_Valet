@@ -1,0 +1,23 @@
+
+
+# Ignore VS Code AI rules
+.github/instructions/codacy.instructions.md
+
+# Local/editor metadata
+.vscode/
+.claude/
+.qodo/
+.sixth/
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+
+#Ignore vscode AI rules
+.github\instructions\codacy.instructions.md
